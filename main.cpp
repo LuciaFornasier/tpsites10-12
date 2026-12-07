@@ -1,18 +1,31 @@
 #include <iostream>
 
+#include "Calcolatrice.h"
+
 // TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-
+/*4. Puntatori a Funzioni e Callback
+Scrivi due funzioni globali int somma(int a, int b) e int moltiplica(int a, int b).
+Crea una classe Calcolatrice che possiede un attributo privato di tipo puntatore a funzione
+(int (*operazione)(int, int)). Implementa un metodo void setOperazione(...) e un metodo
+int esegui(int x, int y) che invoca la funzione puntata. Testa la classe allocandola dinamicamente e
+cambiando operazione a runtime.
+*/
+int somma (int a, int b) {
+    return a + b;
+};
+int moltiplica (int a, int b) {
+    return a * b;
+};
 int main() {
-    // TIP Press <shortcut actionId="RenameElement"/> when your caret is at the <b>lang</b> variable name to see how CLion can help you rename it.
+    Calcolatrice* calc = new Calcolatrice();
+    calc->setOperazione(somma);
+    std::cout << "Somma (10 + 5): " << calc->esegui(10, 5) << '\n';
 
-    const auto lang = "C++";
-    std::cout << "Hello and welcome to " << lang << "!\n";
+    calc->setOperazione(moltiplica);
+    std::cout << "Moltiplicazione (10 * 5): " << calc->esegui(10, 5) << '\n';
 
-    for (int i = 1; i <= 5; i++) {
-        // TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        std::cout << "i = " << i << std::endl;
-    }
+    delete calc;
+    calc = nullptr;
 
     return 0;
-    // TIP See CLion help at <a href="https://www.jetbrains.com/help/clion/">jetbrains.com/help/clion/</a>. Also, you can try interactive lessons for CLion by selecting 'Help | Learn IDE Features' from the main menu.
 }
