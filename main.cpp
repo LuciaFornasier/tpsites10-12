@@ -1,18 +1,30 @@
 #include <iostream>
 
+#include "Connessione.h"
+
 // TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+/*Realizza una classe Connessione con tre costruttori:
+Costruttore di default (imposta IP a "127.0.0.1" e porta a 80).
+Costruttore con un parametro string ip (porta di default 8080).
+Costruttore con due parametri (string ip, int porta).
+Alloca dinamicamente tre oggetti Connessione usando rispettivamente tutti e tre i costruttori.
+Stampa lo stato di ciascuna connessione e dealloca tutti e tre i puntatori, verificando nel distruttore
+quale IP viene disconnesso.*/
 
 int main() {
-    // TIP Press <shortcut actionId="RenameElement"/> when your caret is at the <b>lang</b> variable name to see how CLion can help you rename it.
+    Connessione *c=new Connessione();
+    Connessione *d=new Connessione("192.168.0.0");
+    Connessione *e=new Connessione("192.168.0.0",90);
+    c->stampaStato();
+    d->stampaStato();
+    e->stampaStato();
+    delete c;
+    delete d;
+    delete e;
 
-    const auto lang = "C++";
-    std::cout << "Hello and welcome to " << lang << "!\n";
-
-    for (int i = 1; i <= 5; i++) {
-        // TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        std::cout << "i = " << i << std::endl;
-    }
-
+    e = nullptr;
+    c = nullptr;
+    d = nullptr;
     return 0;
-    // TIP See CLion help at <a href="https://www.jetbrains.com/help/clion/">jetbrains.com/help/clion/</a>. Also, you can try interactive lessons for CLion by selecting 'Help | Learn IDE Features' from the main menu.
+
 }
