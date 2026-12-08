@@ -1,18 +1,26 @@
 #include <iostream>
 
+#include "Dipendente.h"
+
 // TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-
+/*7. Array di Puntatori a Oggetti
+Crea una classe Dipendente con nome e stipendio. Nel main, dichiara un array statico di 4 puntatori
+a Dipendente (Dipendente* team[4]). Alloca dinamicamente ciascun dipendente usando costruttori diversi
+(es. stagista senza stipendio, senior con stipendio). Scrivi un ciclo per stampare i dati di tutti i
+dipendenti e un secondo ciclo per deallocare correttamente ogni singolo elemento dell'array.
+*/
 int main() {
-    // TIP Press <shortcut actionId="RenameElement"/> when your caret is at the <b>lang</b> variable name to see how CLion can help you rename it.
+    Dipendente* team[4];
 
-    const auto lang = "C++";
-    std::cout << "Hello and welcome to " << lang << "!\n";
-
-    for (int i = 1; i <= 5; i++) {
-        // TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        std::cout << "i = " << i << std::endl;
+    team[0] = new Dipendente("Marco");
+    team[1] = new Dipendente("Laura", 2500.0);
+    team[2] = new Dipendente("Giulia");
+    team[3] = new Dipendente("Luca", 3200.50);
+    for (int i = 0; i < 4; i++) {
+        team[i] ->Info();
+        delete team[i];
+        team[i] = nullptr;
     }
 
     return 0;
-    // TIP See CLion help at <a href="https://www.jetbrains.com/help/clion/">jetbrains.com/help/clion/</a>. Also, you can try interactive lessons for CLion by selecting 'Help | Learn IDE Features' from the main menu.
 }
