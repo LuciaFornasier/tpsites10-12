@@ -7,10 +7,14 @@
 #include <iostream>
 #include <ostream>
 
-Automoblile::Automoblile(std::string modello, int cilindrata):modello(modello),motore(cilindrata) {
+Automoblile::Automoblile(std::string modello, int cilindrata):modello(modello) {
     std::cout<<"nuova automobile"<<std::endl;
+    motore=new Motore(cilindrata);
 }
 
 Automoblile::~Automoblile() {
     std::cout<<"eliminata automobile"<<std::endl;
+    delete motore;
+    motore=nullptr;
+
 }

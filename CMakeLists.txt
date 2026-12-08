@@ -7,4 +7,5 @@ add_executable(untitled10 main.cpp
         Motore.cpp
         Motore.h
         Automoblile.cpp
-        Automoblile.h)
+        Automoblile.h
+        Automoblile.cpp)
