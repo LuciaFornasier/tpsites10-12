@@ -1,0 +1,27 @@
+//
+// Created by User on 08/12/2026.
+//
+
+#ifndef UNTITLED10_AUTOMOBLILE_H
+#define UNTITLED10_AUTOMOBLILE_H
+#include <string>
+
+#include "Motore.h"
+
+/*5. Oggetti dentro Oggetti e Ordine di Costruzione/Distruzione
+Crea una classe Motore (con costruttore parametrico int cilindrata e distruttore con log) e
+una classe Automobile che contiene un oggetto Motore come membro privato (composizione per valore).
+Il costruttore di Automobile deve ricevere string modello e int cilindrata, passando quest'ultimo
+al costruttore di Motore tramite la member initializer list. Alloca e dealloca dinamicamente un'istanza
+di Automobile e osserva a console l'ordine esatto in cui vengono chiamati costruttori e distruttori.
+*/
+class Automoblile {
+    Motore motore;
+    std::string modello;
+    public:
+    Automoblile(std::string modello, int cilindrata);
+    ~Automoblile();
+};
+
+
+#endif //UNTITLED10_AUTOMOBLILE_H
