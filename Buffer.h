@@ -1,0 +1,23 @@
+#ifndef UNTITLED14_BUFFER_H
+#define UNTITLED14_BUFFER_H
+/*10. Architettura Completa: Gestore di Task con Risorse Annidate
+Progetta un sistema composto da tre classi:
+Buffer: alloca dinamicamente un array di int di dimensione dim nel costruttore e lo libera nel distruttore.
+Task: contiene un puntatore a un oggetto Buffer (allocato dinamicamente), un campo pubblico int priorita
+e un puntatore a funzione void (*onComplete)(int) (callback eseguita al termine del task).
+Scheduler: contiene un array dinamico di puntatori a Task (Task** coda, capacità massima maxTasks).
+Implementa metodi nello Scheduler per aggiungere Task (selezionando diversi costruttori di Task),
+eseguire i task (invocando onComplete e passando il valore del campo priorita letto tramite un puntatore
+a campo int Task::*) e un distruttore per Scheduler che garantisca zero memory leak (distruggendo i Task,
+i relativi Buffer interni e l'array coda).
+*/
+
+class Buffer {
+    int* array;
+    int dim;
+public:
+    Buffer(int dim);
+    ~Buffer();
+};
+
+#endif
